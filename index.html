@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>★ 추억의 음식나라 ★</title>
+    <style>
+        /* 90년대 웹 감성을 위한 고전 고딕 폰트 지정 및 초기화 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Dotum', '돋움', 'AppleGothic', sans-serif;
+            font-size: 12px;
+        }
+
+        body {
+            background-color: #f7f5ef;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* 윈도우 98 스타일의 브라우저 틀 */
+        .window-container {
+            width: 100%;
+            max-width: 1100px;
+            background-color: #fffff3;
+            border: 4px solid #1a43b3;
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 상단 파란색 브라우저 타이틀 바 */
+        .window-title-bar {
+            background: linear-gradient(90deg, #1e5799 0%, #2989d8 50%, #207cca 100%);
+            color: white;
+            padding: 6px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            border-bottom: 2px solid #1a43b3;
+        }
+        
+        .title-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .window-controls {
+            display: flex;
+            gap: 2px;
+        }
+        .win-btn {
+            background-color: #ece9d8;
+            border: 1px solid #7f9db9;
+            color: black;
+            width: 16px;
+            height: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            font-weight: bold;
+            cursor: pointer;
+            padding-bottom: 2px;
+        }
+        .win-btn.close { background-color: #d9534f; color: white; }
+
+        /* 메인 레이아웃 */
+        .window-body {
+            padding: 20px;
+            position: relative;
+            display: grid;
+            grid-template-columns: 180px 1fr 200px;
+            gap: 20px;
+        }
+
+        .main-header {
+            grid-column: 1 / span 3;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* 입체적인 '추억의 음식' 메인 타이틀 */
+        .main-title {
+            font-size: 55px;
+            font-weight: 900;
+            letter-spacing: -2px;
+            display: inline-block;
+            margin-bottom: 10px;
+            color: #e64a19;
+            text-shadow: 
+                -2px -2px 0 #fff,  2px -2px 0 #fff, -2px  2px 0 #fff,  2px  2px 0 #fff,
+                4px 4px 0px #2e7d32, 6px 6px 0px #1b5e20;
+        }
+
+        /* 타이틀 밑 파란색 띠 배너 */
+        .sub-banner {
+            background-color: #1a43b3;
+            color: #ffeb3b;
+            padding: 6px 20px;
+            display: inline-block;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 13px;
+            border: 1px dashed #fff;
+        }
+
+        /* 좌측 메뉴 바 */
+        .left-menu {
+            grid-column: 1;
+            border: 2px solid #2e7d32;
+            background-color: #fffde7;
+            border-radius: 5px;
+            overflow: hidden;
+            height: fit-content;
+        }
+        .menu-title {
+            background-color: #1a43b3;
+            color: #ffeb3b;
+            text-align: center;
+            padding: 5px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        .menu-list {
+            list-style: none;
+        }
+        .menu-list li a {
+            display: block;
+            padding: 8px 12px;
+            color: #333;
+            text-decoration: none;
+            border-bottom: 1px dashed #cbd5e1;
+            font-weight: bold;
+        }
+        .menu-list li a:hover {
+            background-color: #fff59d;
+            color: #e64a19;
+        }
+
+        /* 중앙 갤러리 영역 */
+        .center-gallery {
+            grid-column: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 10px;
+            border: 2px dashed #999;
+            background-color: #ffffff;
+            border-radius: 5px;
+        }
+
+        /* 이미지 설정 */
+        .snack-item {
+            width: 110px;
+            height: 150px;
+            object-fit: contain;
+            filter: drop-shadow(4px 4px 5px rgba(0,0,0,0.25));
+            transition: transform 0.2s ease-in-out;
+            cursor: pointer;
+        }
+        .snack-item:hover {
+            transform: scale(1.1) translateY(-5px);
+        }
+
+        /* 우측 업데이트 창 */
+        .right-update {
+            grid-column: 3;
+            border: 2px solid #1a43b3;
+            background-color: #fffde7;
+            border-radius: 5px;
+            overflow: hidden;
+            height: fit-content;
+        }
+        .update-title {
+            background-color: #d32f2f;
+            color: #ffeb3b;
+            text-align: center;
+            padding: 5px;
+            font-weight: bold;
+        }
+        .update-content {
+            padding: 10px;
+            line-height: 1.8;
+            font-weight: bold;
+            color: #1a43b3;
+        }
+
+        /* 하단 푸터 */
+        .main-footer {
+            grid-column: 1 / span 3;
+            text-align: center;
+            border-top: 2px dotted #1a43b3;
+            padding-top: 15px;
+            margin-top: 10px;
+            color: #555;
+            font-weight: bold;
+        }
+        .footer-banner {
+            color: #2e7d32;
+            margin-bottom: 5px;
+            font-size: 13px;
+        }
+
+        /* ========================================================
+           90년대 스타일 상세 페이지 공통 팝업 오버레이
+           ======================================================== */
+        .sub-page-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .retro-popup-window {
+            width: 580px;
+            background-color: #ece9d8;
+            border: 3px solid #1a43b3;
+            box-shadow: 4px 4px 10px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .popup-body {
+            padding: 15px;
+            background-color: #ffffff;
+            margin: 10px;
+            border: 2px inset #fff;
+            display: flex;
+            gap: 15px;
+        }
+
+        .popup-img-box {
+            flex: 0 0 130px;
+            text-align: center;
+        }
+        
+        .popup-detail-img {
+            width: 100%;
+            height: auto;
+            border: 1px solid #999;
+            padding: 4px;
+            background-color: #f7f5ef;
+        }
+
+        .popup-info-box {
+            flex: 1;
+            line-height: 1.6;
+            max-height: 380px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        /* 메인 팝업은 이미지 박스가 빠지므로, 전체 텍스트 영역으로 채워지도록 설정 */
+        .popup-info-box.full-width {
+            flex: 1;
+        }
+
+        .popup-info-title {
+            font-size: 18px;
+            font-weight: bold;
+            border-bottom: 2px dashed #999;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+
+        /* 테마별 타이틀 색상 정의 */
+        .title-main-nongshim { color: #2e7d32; border-color: #2e7d32; }
+        .title-b29 { color: #e64a19; border-color: #e64a19; }
+        .title-saewoo { color: #d32f2f; border-color: #d32f2f; }
+        .title-chapagetti { color: #5d4037; border-color: #5d4037; }
+        .title-shin { color: #b71c1c; border-color: #b71c1c; }
+
+        .text-bold {
+            color: #1a43b3;
+            font-weight: bold;
+        }
+
+        .popup-history-list {
+            margin-top: 5px;
+            padding-left: 15px;
+        }
+        .popup-history-list li {
+            margin-bottom: 4px;
+            list-style-type: square;
+        }
+
+        .popup-close-btn-wrap {
+            text-align: center;
+            padding-bottom: 15px;
+            background-color: #ece9d8;
+        }
+
+        .retro-btn {
+            padding: 4px 20px;
+            background-color: #ece9d8;
+            border: 2px solid #7f9db9;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 1px 1px 0px #fff dashed;
+        }
+        .retro-btn:active { border: 2px inset #000; }
+    </style>
+</head>
+<body>
+
+    <div class="window-container">
+        <!-- 메인 브라우저 상단 바 -->
+        <div class="window-title-bar">
+            <div class="title-left">
+                <span>★ 추억의 음식나라 with 농심 ★ Welcome to Our Homepage!</span>
+            </div>
+            <div class="title-right" style="display: flex; gap: 15px; align-items: center;">
+                <span style="font-size: 11px;">Since 1991</span>
+                <div class="window-controls">
+                    <div class="win-btn">_</div>
+                    <div class="win-btn">ㅁ</div>
+                    <div class="win-btn close">X</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="window-body">
+            
+            <div class="main-header">
+                <h1 class="main-title">추억의 농심</h1>
+                <br>
+                <div class="sub-banner">우리들의 맛있는 기억! 그때 그시절 농심 인기 음식 모음</div>
+            </div>
+
+            <!-- 좌측 메뉴 -->
+            <nav class="left-menu">
+                <div class="menu-title">★ MENU ★</div>
+                <ul class="menu-list">
+                    <li><a href="#" onclick="openMainPage()">★ 메인 페이지</a></li>
+                    <li><a href="#" onclick="openB29Page()">★ 과자: 비29</a></li>
+                    <li><a href="#" onclick="openSaewooPage()">★ 과자: 새우깡</a></li>
+                    <li><a href="#" onclick="openChapagettiPage()">★ 라면: 짜파게티</a></li>
+                    <li><a href="#" onclick="openShinPage()">★ 라면: 신라면</a></li>
+                    <li><a href="#">★ 방명록</a></li>
+                </ul>
+            </nav>
+
+            <!-- 중앙 갤러리 -->
+            <div class="center-gallery">
+                <img class="snack-item" src="2025022500043_0.jpg.png" alt="비29" onclick="openB29Page()">
+                <img class="snack-item" src="240658_99572_5110.jpg" alt="새우깡" onclick="openSaewooPage()">
+                <img class="snack-item" src="234AE64D5539965B05.jpeg" alt="짜파게티" onclick="openChapagettiPage()">
+                <img class="snack-item" src="fwlvejwls.png" alt="신라면" onclick="openShinPage()">
+            </div>
+
+            <!-- 우측 업데이트 -->
+            <aside class="right-update">
+                <div class="update-title">★ 업데이트 ★</div>
+                <div class="update-content">
+                    <p>☆ 1991.05. 음식 코너 오픈!</p>
+                    <p>☆ 1999.02. 추억의 광고 추가</p>
+                    <p>☆ 2000.01. 방명록 오픈!</p>
+                    <p style="color: #2e7d32;">☆ 2000.06. 메인 소개관 개장!</p>
+                </div>
+            </aside>
+
+            <footer class="main-footer">
+                <div class="footer-banner">맛있는 음식! 즐거운 추억!</div>
+                <div>© 1991~2000 추억의 음식나라 All rights reserved.</div>
+            </footer>
+
+        </div>
+    </div>
+
+
+    <!-- ========================================================
+       0. 메인 페이지 (농심 회사 및 스낵/라면 역사 소개 - 이미지 제외 버전)
+       ======================================================== -->
+    <div id="main-popup-overlay" class="sub-page-overlay">
+        <div class="retro-popup-window">
+            <div class="window-title-bar" style="background: linear-gradient(90deg, #2e7d32 0%, #4caf50 100%);">
+                <div class="title-left"><span>[COMPANY] 우리들의 농심(農心) 변천사</span></div>
+                <div class="window-controls"><div class="win-btn close" onclick="closeMainPage()">X</div></div>
+            </div>
+            <div class="popup-body">
+                <!-- 이미지 박스를 제거하고 텍스트 레이아웃을 확장함 -->
+                <div class="popup-info-box full-width">
+                    <div class="popup-info-title title-main-nongshim">★ 라면과 과자의 명가, 농심의 역사 ★</div>
+                    
+                    <p><span class="text-bold">■ 롯데에서 '농심'으로! 눈물의 독립기</span><br>
+                    원래는 '롯데공업'으로 시작했으나, 창업주 신춘호 회장이 형(롯데 신격호 회장)의 반대를 무릅쓰고 라면 사업과 스낵 사업을 연달아 성공시키자 갈등이 깊어졌습니다. 결국 롯데 사명을 빼라는 지시에, 1975년 대히트작이었던 <span style="color:#e64a19; font-weight:bold;">'농심라면'</span>의 이름에서 착안하여 <span class="text-bold">1978년 3월 '주식회사 농심'</span>으로 사명을 변경하며 완전히 독립했습니다!</p>
+                    
+                    <p style="margin-top: 12px;"><span class="text-bold">■ 굵직한 발전 연대기</span></p>
+                    <ul class="popup-history-list">
+                        <li><span class="text-bold">1976년:</span> 한국증권거래소 당당히 상장!</li>
+                        <li><span class="text-bold">1978년:</span> 현재의 '농심' 사명으로 전격 개칭.</li>
+                        <li><span class="text-bold">1980년:</span> 미국 켈로그사와 합작, '농심켈로그' 설립.</li>
+                        <li><span class="text-bold">1982년:</span> 안성 스프 전문 공장 설립 (맛의 핵심 기지).</li>
+                        <li><span class="text-bold">1985년:</span> <span style="color:#1a43b3; font-weight:bold;">86 아시안게임 & 88 서울올림픽</span> 공식 라면 공급업체 지정!</li>
+                        <li><span class="text-bold">1986년:</span> 전설의 역작 '신라면' 출시로 시장 완전 평정.</li>
+                    </ul>
+
+                    <p style="margin-top: 12px;"><span class="text-bold">■ 농심 스낵&라면의 남다른 자부심</span><br>
+                    타 제과 회사들에 비해 봉지 가득 내용물을 알차게 채워 넣어 일명 <span style="color:#2e7d32; font-weight:bold;">'질소포장을 잘 안 하는 양심 기업'</span>으로 소문나 있습니다. 슬로건인 <span class="text-bold">"스낵은 언제나 농심"</span>에 걸맞게 주로 봉지 과자와 유탕처리 과자가 주류를 이루며, 최근에는 '누룽지POP'을 통해 최초로 갑 포장(상자 포장) 과자 영역까지 도전하고 있습니다.</p>
+
+                    <p style="margin-top: 8px; font-size: 11px; color:#666; border-top: 1px dashed #ccc; padding-top: 5px;">
+                        ※ 비하인드: 일부 과자 가격 인상 시 포장지 디자인은 그대로 유지한 채 바코드만 미세하게 변경하여 인상 전후 제품을 구별하는 독특한 시스템을 쓰기도 합니다.
+                    </p>
+                </div>
+            </div>
+            <div class="popup-close-btn-wrap"><button class="retro-btn" onclick="closeMainPage()">홈으로 돌아가기</button></div>
+        </div>
+    </div>
+
+
+    <!-- ========================================================
+       1. 비29 팝업창
+       ======================================================== -->
+    <div id="b29-popup-overlay" class="sub-page-overlay">
+        <div class="retro-popup-window">
+            <div class="window-title-bar">
+                <div class="title-left"><span>[추억의과자] 농심 B-29 상세정보</span></div>
+                <div class="window-controls"><div class="win-btn close" onclick="closeB29Page()">X</div></div>
+            </div>
+            <div class="popup-body">
+                <div class="popup-img-box">
+                    <img class="popup-detail-img" src="2025022500043_0.jpg.png" alt="비29">
+                    <p style="margin-top:5px; font-weight:bold; color:#555;">[추억의 카레맛 스낵]</p>
+                </div>
+                <div class="popup-info-box">
+                    <div class="popup-info-title title-b29">★ 농심 카레과자 B-29 ★</div>
+                    <p><span class="text-bold">제조사:</span> 농심 (NONGSHIM)<br>
+                       <span class="text-bold">이름의 유래:</span> 미국 폭격기 'B-29'에서 본땄으며, 시장을 평정하겠다는 야심 찬 뜻으로 지어졌습니다.</p>
+                    <p style="margin-top: 10px;"><span class="text-bold">맛과 특징:</span> <br>부드러운 '바나나킥' 모양에 '카레맛 양념'을 더한 파격적인 스낵으로 40~50대 세대의 눈물의 추억 스낵입니다.</p>
+                    <ul class="popup-history-list">
+                        <li><span class="text-bold">1981년:</span> 감격의 첫 출시! 인기리 판매.</li>
+                        <li><span class="text-bold">1991년:</span> 10년 만에 아쉬운 생산 중단.</li>
+                        <li><span class="text-bold">1999년:</span> 후속작 'PC마우스콘'이 나왔으나 사라짐.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="popup-close-btn-wrap"><button class="retro-btn" onclick="closeB29Page()">돌아가기 (C)</button></div>
+        </div>
+    </div>
+
+
+    <!-- ========================================================
+       2. 새우깡 팝업창
+       ======================================================== -->
+    <div id="saewoo-popup-overlay" class="sub-page-overlay">
+        <div class="retro-popup-window">
+            <div class="window-title-bar" style="background: linear-gradient(90deg, #d32f2f 0%, #ef5350 100%);">
+                <div class="title-left"><span>[국민과자] 농심 새우깡 상세정보</span></div>
+                <div class="window-controls"><div class="win-btn close" onclick="closeSaewooPage()">X</div></div>
+            </div>
+            <div class="popup-body">
+                <div class="popup-img-box">
+                    <img class="popup-detail-img" src="240658_99572_5110.jpg" alt="새우깡">
+                    <p style="margin-top:5px; font-weight:bold; color:#d32f2f;">[국민 스낵 1위]</p>
+                </div>
+                <div class="popup-info-box">
+                    <div class="popup-info-title title-saewoo">★ 손이 가요 손이 가~ 새우깡 ★</div>
+                    <p><span class="text-bold">제조사:</span> 농심 | <span class="text-bold">출시일:</span> 1971년 12월 (중량: 90g)</p>
+                    <p style="margin-top: 10px;"><span class="text-bold">위상과 인기:</span> <br>현재 대한민국 국민 스낵 판매량 부동의 1위 자리를 지키고 있는 국가대표 과자이며, 오늘날의 농심을 있게 만든 핵심 일등 공신입니다.</p>
+                    <p style="margin-top: 10px; font-size: 11px; color:#666; border-top: 1px dashed #ccc; padding-top: 5px;">
+                        ※ 일본 가루비 사의 ‘캇파 에비센’ 패키지와 제품 컨셉을 카피 및 참고하여 개발된 오랜 역사적 배경이 있습니다.
+                    </p>
+                </div>
+            </div>
+            <div class="popup-close-btn-wrap"><button class="retro-btn" onclick="closeSaewooPage()">돌아가기 (C)</button></div>
+        </div>
+    </div>
+
+
+    <!-- ========================================================
+       3. 짜파게티 팝업창
+       ======================================================== -->
+    <div id="chapagetti-popup-overlay" class="sub-page-overlay">
+        <div class="retro-popup-window">
+            <div class="window-title-bar" style="background: linear-gradient(90deg, #5d4037 0%, #8d6e63 100%);">
+                <div class="title-left"><span>[국민짜장] 농심 짜파게티 상세정보</span></div>
+                <div class="window-controls"><div class="win-btn close" onclick="closeChapagettiPage()">X</div></div>
+            </div>
+            <div class="popup-body">
+                <div class="popup-img-box">
+                    <img class="popup-detail-img" src="234AE64D5539965B05.jpeg" alt="짜파게티">
+                    <p style="margin-top:5px; font-weight:bold; color:#5d4037;">[내가 짜파게티 요리사]</p>
+                </div>
+                <div class="popup-info-box">
+                    <div class="popup-info-title title-chapagetti">★ 짜라짜라짜 짜~ 짜파게티! ★</div>
+                    <p>
+                        <span class="text-bold">제조사:</span> 농심 (NONGSHIM)<br>
+                        <span class="text-bold">이름의 유래:</span> 짜장면과 스파게티를 합성하여 위트 있게 만든 이름!
+                    </p>
+                    <p style="margin-top: 10px;">
+                        <span class="text-bold">농심 짜장라면의 진화 역사:</span>
+                    </p>
+                    <ul class="popup-history-list">
+                        <li><span class="text-bold">1970년 02월:</span> 농심의 시초, '롯데짜장면' 출시</li>
+                        <li><span class="text-bold">1978년:</span> 맛을 한 단계 업그레이드한 '삼선짜장면' 출시</li>
+                        <li><span class="text-bold">1983년:</span> '농심짜장면' 출시</li>
+                        <li><span class="text-bold">1984년 03월 19일:</span> 전설의 '짜파게티' 탄생 및 판매 개시!</li>
+                    </ul>
+                    <p style="margin-top: 8px; font-size: 11px; color:#666; border-top: 1px dashed #ccc; padding-top: 5px;">
+                        ※ 올리브유 비하인드: 1996년 유성스프에 올리브유(1%)를 첨가했으나, 실제 맛보다는 스프가 뻑뻑하지 않고 잘 비벼지도록 돕는 역할을 합니다.
+                    </p>
+                </div>
+            </div>
+            <div class="popup-close-btn-wrap"><button class="retro-btn" onclick="closeChapagettiPage()">돌아가기 (C)</button></div>
+        </div>
+    </div>
+
+
+    <!-- ========================================================
+       4. 신라면 팝업창
+       ======================================================== -->
+    <div id="shin-popup-overlay" class="sub-page-overlay">
+        <div class="retro-popup-window">
+            <div class="window-title-bar" style="background: linear-gradient(90deg, #000000 0%, #b71c1c 100%);">
+                <div class="title-left"><span>[국민라면] 농심 신라면 상세정보</span></div>
+                <div class="window-controls"><div class="win-btn close" onclick="closeShinPage()">X</div></div>
+            </div>
+            <div class="popup-body">
+                <div class="popup-img-box">
+                    <img class="popup-detail-img" src="fwlvejwls.png" alt="신라면">
+                    <p style="margin-top:5px; font-weight:bold; color:#b71c1c;">[사나이 울리는 매운맛]</p>
+                </div>
+                <div class="popup-info-box">
+                    <div class="popup-info-title title-shin">★ 대한민국 대표 매운맛, 신라면 ★</div>
+                    <p>
+                        <span class="text-bold">제조사:</span> 농심 | <span class="text-bold">출시년도:</span> 1986년<br>
+                        <span class="text-bold">시장 지배력:</span> 대한민국 라면 시장에서 1991년부터 현재까지 판매 순위 부동의 1위를 지키고 있는 스테디셀러!
+                    </p>
+                    <p style="margin-top: 10px;">
+                        <span class="text-bold">이름의 흥미로운 유래 (중의적 의미):</span><br>
+                        라면의 특징인 '매울 신(辛)'의 매운맛과 함께 농심 창업주인 '신춘호' 회장의 성(姓)을 따와 지은 아주 대담한 네이밍입니다.
+                    </p>
+                    <p style="margin-top: 10px;">
+                        <span class="text-bold">위상:</span><br>
+                        새우깡과 더불어 대기업 농심을 만든 일등 공신이자 한국인의 영원한 소울푸드이며, 글로벌 시장에서도 한류 음식을 이끌고 있습니다.
+                    </p>
+                </div>
+            </div>
+            <div class="popup-close-btn-wrap"><button class="retro-btn" onclick="closeShinPage()">돌아가기 (C)</button></div>
+        </div>
+    </div>
+
+
+    <!-- ========================================================
+       페이지 열고 닫는 자바스크립트 소스코드
+       ======================================================== -->
+    <script>
+        // 0. 메인 페이지(농심 역사) 팝업 제어
+        function openMainPage() { document.getElementById('main-popup-overlay').style.display = 'flex'; }
+        function closeMainPage() { document.getElementById('main-popup-overlay').style.display = 'none'; }
+
+        // 1. 비29 팝업 제어
+        function openB29Page() { document.getElementById('b29-popup-overlay').style.display = 'flex'; }
+        function closeB29Page() { document.getElementById('b29-popup-overlay').style.display = 'none'; }
+
+        // 2. 새우깡 팝업 제어
+        function openSaewooPage() { document.getElementById('saewoo-popup-overlay').style.display = 'flex'; }
+        function closeSaewooPage() { document.getElementById('saewoo-popup-overlay').style.display = 'none'; }
+
+        // 3. 짜파게티 팝업 제어
+        function openChapagettiPage() { document.getElementById('chapagetti-popup-overlay').style.display = 'flex'; }
+        function closeChapagettiPage() { document.getElementById('chapagetti-popup-overlay').style.display = 'none'; }
+
+        // 4. 신라면 팝업 제어
+        function openShinPage() { document.getElementById('shin-popup-overlay').style.display = 'flex'; }
+        function closeShinPage() { document.getElementById('shin-popup-overlay').style.display = 'none'; }
+    </script>
+
+</body>
+</html>
